@@ -1,0 +1,39 @@
+---
+title: "Brookings Institute Application"
+author: "Caroline Polsky"
+date: "2026-02-16"
+output:
+  word_document: default
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+library(readxl)
+House_118_Data<- read_excel(path="/Users/CarolinePolsky/Downloads/118th_House_Master_Data_(1).xlsx")
+```
+
+
+```{r}
+class(House_118_Data$Party) #checking class of Party
+class(House_118_Data$State) #checking class of State
+House_118_Data$Party<-as.factor(House_118_Data$Party) #converting to factor
+House_118_Data$State<-as.factor(House_118_Data$State) #converting to factor
+
+House_118_Data %>%
+  filter(State=="CA")  %>% # selecting only CA reps
+  summarise(Num_R= sum(Party=="R"), Perc_R = 100* Num_R / n()) # counting R reps, dividing by total CA reps and *100 to get percentage of Rs
+```
+Republicans only comprise of 23% of the California delegation.
+
+```{r}
+House_118_Data %>%
+  filter ( Party == "D") %>% #selecting only Ds
+  summarise ( Mean_D_Terms_Served= mean(TermsServed)) #calculating mean terms served from only D sample
+```
+Democrats only serve 6 terms on average.
